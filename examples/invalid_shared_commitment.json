@@ -1,0 +1,26 @@
+{
+  "name": "invalid-shared-commitment",
+  "trustedEpochs": [1, 2, 3],
+  "authorizedClaims": ["device"],
+  "records": [
+    {"id": "r0", "epoch": 1, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-A"}}},
+    {"id": "r1", "epoch": 2, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "hidden": "joint", "shared": true}}},
+    {"id": "rx", "epoch": 1, "subject": "DEV-B",
+     "claims": {"device": {"sourceEpoch": 1, "hidden": "joint", "shared": true}}},
+    {"id": "r2", "epoch": 3, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-A"}}}
+  ],
+  "edges": [
+    {"src": "r0", "dst": "r1", "epoch": 2, "hide": ["device"]},
+    {"src": "r1", "dst": "r2", "epoch": 3, "reveal": ["device"]}
+  ],
+  "bindings": [
+    {"id": "b0", "record": "r0", "subject": "DEV-A", "epoch": 1,
+     "sourceEpochs": {"device": 1}, "authorized": ["device"]}
+  ],
+  "disclosures": [
+    {"claim": "device", "record": "r2"}
+  ]
+}

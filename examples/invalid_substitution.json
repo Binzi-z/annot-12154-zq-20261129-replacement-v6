@@ -1,0 +1,28 @@
+{
+  "name": "invalid-substitution",
+  "trustedEpochs": [1, 2, 3],
+  "authorizedClaims": ["device", "purpose"],
+  "records": [
+    {"id": "r0", "epoch": 1, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-A"},
+                "purpose": {"sourceEpoch": 1, "value": "p1"}}},
+    {"id": "r1", "epoch": 2, "subject": "DEV-B",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-B"},
+                "purpose": {"sourceEpoch": 1, "value": "p1"}}},
+    {"id": "r2", "epoch": 3, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-A"},
+                "purpose": {"sourceEpoch": 1, "value": "p1"}}}
+  ],
+  "edges": [
+    {"src": "r0", "dst": "r1", "epoch": 2, "carry": ["device", "purpose"]},
+    {"src": "r1", "dst": "r2", "epoch": 3, "carry": ["device", "purpose"]}
+  ],
+  "bindings": [
+    {"id": "b0", "record": "r0", "subject": "DEV-A", "epoch": 1,
+     "sourceEpochs": {"device": 1, "purpose": 1},
+     "authorized": ["device", "purpose"]}
+  ],
+  "disclosures": [
+    {"claim": "device", "record": "r2"}
+  ]
+}

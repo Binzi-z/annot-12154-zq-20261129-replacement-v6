@@ -1,0 +1,35 @@
+{
+  "name": "invalid-mixed-devices",
+  "trustedEpochs": [1, 2],
+  "authorizedClaims": ["device", "purpose"],
+  "records": [
+    {"id": "a0", "epoch": 1, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-A"},
+                "purpose": {"sourceEpoch": 1, "value": "pa"}}},
+    {"id": "a1", "epoch": 2, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-A"},
+                "purpose": {"sourceEpoch": 1, "value": "pa"}}},
+    {"id": "b0", "epoch": 1, "subject": "DEV-B",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-B"},
+                "purpose": {"sourceEpoch": 1, "value": "pb"}}},
+    {"id": "b1", "epoch": 2, "subject": "DEV-B",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-B"},
+                "purpose": {"sourceEpoch": 1, "value": "pb"}}}
+  ],
+  "edges": [
+    {"src": "a0", "dst": "a1", "epoch": 2, "carry": ["device", "purpose"]},
+    {"src": "b0", "dst": "b1", "epoch": 2, "carry": ["device", "purpose"]}
+  ],
+  "bindings": [
+    {"id": "bA", "record": "a0", "subject": "DEV-A", "epoch": 1,
+     "sourceEpochs": {"device": 1, "purpose": 1},
+     "authorized": ["device", "purpose"]},
+    {"id": "bB", "record": "b0", "subject": "DEV-B", "epoch": 1,
+     "sourceEpochs": {"device": 1, "purpose": 1},
+     "authorized": ["device", "purpose"]}
+  ],
+  "disclosures": [
+    {"claim": "device", "record": "a1"},
+    {"claim": "device", "record": "b1"}
+  ]
+}

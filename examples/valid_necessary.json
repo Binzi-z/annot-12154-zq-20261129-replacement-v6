@@ -1,0 +1,53 @@
+{
+  "name": "valid-necessary",
+  "trustedEpochs": [1, 2, 3],
+  "authorizedClaims": ["device", "purpose", "tenant"],
+  "records": [
+    {
+      "id": "r0",
+      "epoch": 1,
+      "subject": "DEV-A",
+      "claims": {
+        "device":  {"sourceEpoch": 1, "value": "DEV-A"},
+        "purpose": {"sourceEpoch": 1, "hidden": "p1"},
+        "tenant":  {"sourceEpoch": 1, "value": "acme"}
+      }
+    },
+    {
+      "id": "r1",
+      "epoch": 2,
+      "subject": "DEV-A",
+      "claims": {
+        "device":  {"sourceEpoch": 1, "value": "DEV-A"},
+        "purpose": {"sourceEpoch": 1, "value": "p1"},
+        "tenant":  {"sourceEpoch": 1, "hidden": "acme"}
+      }
+    },
+    {
+      "id": "r2",
+      "epoch": 3,
+      "subject": "DEV-A",
+      "claims": {
+        "device":  {"sourceEpoch": 1, "value": "DEV-A"},
+        "purpose": {"sourceEpoch": 1, "value": "p1"},
+        "tenant":  {"sourceEpoch": 1, "value": "acme"}
+      }
+    }
+  ],
+  "edges": [
+    {"src": "r0", "dst": "r1", "epoch": 2,
+     "carry": ["device"], "hide": ["tenant"], "reveal": ["purpose"]},
+    {"src": "r1", "dst": "r2", "epoch": 3,
+     "carry": ["device", "purpose"], "hide": [], "reveal": ["tenant"]}
+  ],
+  "bindings": [
+    {"id": "b0", "record": "r0", "subject": "DEV-A", "epoch": 1,
+     "sourceEpochs": {"device": 1, "purpose": 1, "tenant": 1},
+     "authorized": ["device", "purpose", "tenant"]}
+  ],
+  "disclosures": [
+    {"claim": "device", "record": "r2"},
+    {"claim": "purpose", "record": "r2"},
+    {"claim": "tenant", "record": "r2"}
+  ]
+}

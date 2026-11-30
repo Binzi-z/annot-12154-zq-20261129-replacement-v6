@@ -1,0 +1,24 @@
+{
+  "name": "invalid-unknown-epoch",
+  "trustedEpochs": [1, 2],
+  "authorizedClaims": ["device", "purpose"],
+  "records": [
+    {"id": "r0", "epoch": 1, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-A"},
+                "purpose": {"sourceEpoch": 1, "value": "p1"}}},
+    {"id": "r1", "epoch": 7, "subject": "DEV-A",
+     "claims": {"device": {"sourceEpoch": 1, "value": "DEV-A"},
+                "purpose": {"sourceEpoch": 1, "value": "p1"}}}
+  ],
+  "edges": [
+    {"src": "r0", "dst": "r1", "epoch": 7, "carry": ["device", "purpose"]}
+  ],
+  "bindings": [
+    {"id": "b0", "record": "r0", "subject": "DEV-A", "epoch": 1,
+     "sourceEpochs": {"device": 1, "purpose": 1},
+     "authorized": ["device", "purpose"]}
+  ],
+  "disclosures": [
+    {"claim": "device", "record": "r1"}
+  ]
+}
